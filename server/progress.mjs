@@ -18,6 +18,7 @@ export async function handle(request, env, assets) {
   }
   const scope=path==='/api/progress/learning'?'learning':path==='/api/progress/assessment'?'assessment':path==='/api/progress/engagement'?'engagement':null;
   if(!scope)return response({error:'Not found'},404);
+  const expected=request.headers.get('X-Expected-Account');if(expected!==null&&expected!==userId)return response({error:'The signed-in account changed. Progress was not accessed.'},403);
   if(request.method==='GET') {
    const row=await env.DB.prepare('SELECT state, revision, updated_at FROM user_progress WHERE user_id=? AND scope=?').bind(userId,scope).first();
    return response({state:row?JSON.parse(row.state):null,revision:row?.revision||0,updatedAt:row?.updated_at||null});

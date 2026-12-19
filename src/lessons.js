@@ -1,3 +1,4 @@
+import {ADVANCED_UNITS,ADVANCED_LESSONS} from './curriculum-2027.js';
 export const UNITS = [
  {id:'basics',name:'Start with the basics',tag:'JavaScript',icon:'seed',color:'#6fbd96',description:'Values, names, objects, and lists. Start right here.',tip:'You only need to understand the next line. You can look back at the example as often as you like.'},
  {id:'logic',name:'Make code do things',tag:'JavaScript',icon:'bolt',color:'#d4a763',description:'Decisions and small reusable functions.',tip:'A function takes an input, does a small job, and can return an output. Read it one line at a time.'},
@@ -264,5 +265,7 @@ q('What should your API do if findByPk returns null?',['Handle the missing recor
 ['You have already read a model instance.','Call await task.update({ completed: true }).'],
 'findByPk reads one record. instance.update persists changes to that record.')
 ];
+UNITS.push(...ADVANCED_UNITS);
+LESSONS.push(...ADVANCED_LESSONS);
 export const getLesson=id=>LESSONS.find(l=>l.id===id);
 export const getUnit=id=>UNITS.find(u=>u.id===id);
