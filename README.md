@@ -1,6 +1,6 @@
 # Full Stack Learning Lab
 
-A self-hosted learning app with 28 guided lessons in JavaScript, React, Express, and Sequelize. It includes an optional timed practice lab, persistent per-user progress, Google and Apple sign-in, and a lesson-aware conversational tutor with local or token-based inference.
+A self-hosted learning app with 138 guided lessons in 36 units, including 29 self-assessed production projects from JavaScript fundamentals through full-stack, platform, security, AI and senior engineering. It includes an optional timed practice lab, persistent per-user progress, Google and Apple sign-in, and a lesson-aware conversational tutor with local or token-based inference.
 
 ## Start everything with one command
 
@@ -111,3 +111,11 @@ Open **Learning rhythm** for contextual tips, optional sounds, calm motion and a
 ## Namecheap deployment
 
 Source verification runs in `.github/workflows/ci.yml`. An independent, approval-gated workflow for staged Namecheap releases is in `.github/workflows/deploy-namecheap.yml`. See [Namecheap CI/CD setup](docs/namecheap-cicd.md). Production cutover is deliberately disabled until the destination cPanel Node.js application and database are verified; staging never replaces the existing application.
+
+### 2027 curriculum and offline use
+
+The original 28 lesson IDs and account-progress format are unchanged. New units include runnable JavaScript models and real-world project briefs; use the appropriate external tooling to complete and validate infrastructure projects. Advanced examples are conceptual and version-independent; consult linked documentation for current tool behavior.
+
+Choose System, Light or Dark in the account bar (also available before sign-in). The preference is stored on this browser.
+
+On a trusted device, open the app while connected and sign in once; the service worker downloads the public shell, styles, lessons, and isolated runner. Subsequent offline launches use the last verified account's local progress, preserving edits across reloads. On reconnection the app verifies account identity and syncs queued changes with server revisions. A concurrent change on another device stops sync and exposes explicit resolution and export choices. Sign out after successful sync to clear that account's local copy. Offline storage is device-local and may be cleared by browser settings; do not use offline learning on an untrusted/shared browser. First-time sign-in, remote AI chat, push delivery and external project references require connectivity. Local hints and the learning/assessment runner remain available offline.

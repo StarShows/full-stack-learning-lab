@@ -61,7 +61,7 @@ jobs:
           set -euo pipefail
           tar -czf "$RUNNER_TEMP/release.tar.gz" \
             package.json package-lock.json dist/ server/ db/ \
-            src/rhythm.js src/lessons.js scripts/deploy/passenger-app.js
+            src/rhythm.js src/lessons.js src/curriculum-2027.js scripts/deploy/passenger-app.js
           (cd "$RUNNER_TEMP" && sha256sum release.tar.gz > release.tar.gz.sha256)
       - name: Store immutable release artifact
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
