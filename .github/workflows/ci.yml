@@ -44,7 +44,7 @@ jobs:
       - name: Check the private local model
         run: docker compose exec -T app node scripts/check-model.mjs
       - name: Confirm no inference port is published
-        run: test -z "$(docker compose port ollama 11434)"
+        run: node scripts/check-private-inference.mjs
       - name: Container logs
         if: failure()
         run: docker compose logs --tail=100
